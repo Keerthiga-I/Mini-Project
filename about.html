@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Digital Vegetable Price Board</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #e8f5e9;
+      color: #333;
+    }
+
+    /* Navigation */
+    .top-bar {
+      background-color: #2e7d32;
+      text-align: center;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .top-bar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.3s ease, color 0.3s ease;
+      background-color: #388e3c;
+    }
+
+    .top-bar a:hover {
+      background-color: #1b5e20;
+      color: #a5d6a7;
+    }
+
+    /* 🌿 Hero Section - Green Gradient Background (no yellow) */
+    .hero {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32, #43a047, #66bb6a, #a5d6a7);
+      background-size: 400% 400%;
+      animation: gradientFlow 8s ease infinite;
+      padding: 80px 20px;
+      text-align: center;
+      color: white;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #fff;
+    }
+
+    /* Content Section */
+    .content {
+      padding: 50px 10%;
+      text-align: justify;
+      line-height: 1.8;
+      background: #ffffffb3;
+      border-radius: 12px;
+      margin: 40px auto;
+      max-width: 1000px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .content h2 {
+      color: #1b5e20;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 32px;
+    }
+
+    .content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .content ul {
+      margin-left: 20px;
+    }
+
+    .content ul li {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    /* Team Section */
+    .team {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .team h3 {
+      font-size: 28px;
+      color: #1b5e20;
+      font-family: 'Times New Roman', Times, serif;
+      margin-bottom: 20px;
+    }
+
+    .team-members {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .member {
+      background: #c8e6c9;
+      border-radius: 12px;
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .member:hover {
+      transform: translateY(-5px);
+    }
+
+    .member h4 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    .member p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #2e7d32;
+      color: white;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 32px; }
+      .member { width: 90%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Back to Home (Styled like Navbar) -->
+<div class="top-bar">
+  <a href="home.html">⟵ Back to Home</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>About Our Project</h1>
+  <p>Empowering Farmers Through Digital Price Transparency 🌱</p>
+</section>
+
+<!-- Content Section -->
+<div class="content">
+  <h2>About the Digital Vegetable Price Board</h2>
+  <p>
+    The <strong>Digital Vegetable Price Board and Farmer Sales System</strong> is an innovative web-based platform 
+    designed to display real-time vegetable prices digitally for farmers, vendors, and customers. 
+    The system bridges the communication gap between farmers and buyers by ensuring price transparency, 
+    market updates, and direct farmer-to-consumer sales.
+  </p>
+
+  <p>
+    The main goal of this project is to <strong>help farmers get fair market value</strong> for their produce 
+    and allow customers to make informed buying decisions. By updating and analyzing vegetable prices regularly, 
+    the system promotes sustainable farming and efficient sales management.
+  </p>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li>🌾 Real-time vegetable price updates through a digital board.</li>
+    <li>📊 Price trend and analysis with graph visualization.</li>
+    <li>💻 Farmer login and direct sales system.</li>
+    <li>🔒 Secure database integration using MySQL.</li>
+    <li>📱 User-friendly AWT/HTML interface for easy interaction.</li>
+  </ul>
+
+  <h2>Project Objectives</h2>
+  <p>
+    Our objective is to create a reliable digital system that improves transparency and helps local farmers 
+    monitor, update, and analyze their product prices efficiently. This initiative supports the digital transformation 
+    of the agricultural sector and strengthens the connection between rural producers and urban consumers.
+  </p>
+
+  <!-- Team Section -->
+  <div class="team">
+    <h3>Our Development Team 👩‍💻👨‍💻</h3>
+    <div class="team-members">
+      <div class="member">
+        <h4>Keerthiga I</h4>
+        <p>Lead Developer & Designer</p>
+      </div>
+      <div class="member">
+        <h4>Project Guide</h4>
+        <p>Takshashila University - MCA Department</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Digital Vegetable Price Board | All Rights Reserved
+</footer>
+
+</body>
+</html>

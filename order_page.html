@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place Order - Digital Vegetable Price Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Roboto',sans-serif; background:#e0f2f1; padding:30px; }
+  h1 { font-family:'Times New Roman', Times, serif;; color:#004d00; margin-bottom:20px; text-align:center; }
+  form { max-width:500px; margin:0 auto; background:#ffffffcc; padding:20px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+  label { display:block; margin:10px 0 5px; font-weight:bold; }
+  input, select { width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; }
+  .btn { margin-top:15px; padding:10px 20px; background:#43a047; color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; width:100%; }
+  .btn:hover { background:#66bb6a; }
+  input[readonly] { background-color:#f0f0f0; }
+  h3 { margin-top:20px; color:#2e7d32; }
+  a { display:block; margin-bottom:15px; color:#2e7d32; text-decoration:none; font-weight:bold; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+
+<a href="farmer_sells.html">← Back to Order</a>
+
+<h1>Place Your Order</h1>
+
+<form id="orderForm">
+  <label>Customer Name</label>
+  <input type="text" id="custName" placeholder="Enter your name" required>
+
+  <label>Customer Phone Number</label>
+  <input type="text" id="custPhone" placeholder="Enter your phone number" required>
+
+  <label>Payment Method</label>
+  <select id="paymentMethod" required>
+    <option value="">Select</option>
+    <option value="Online Payment">Online Payment</option>
+    <option value="Cash on Delivery">Cash on Delivery</option>
+  </select>
+
+  <h3>Farmer & Product Details</h3>
+
+  <label>Select Farmer</label>
+  <select id="farmerSelect">
+    <option value="">-- Choose Farmer --</option>
+  </select>
+
+  <label>Farmer Name</label>
+  <input type="text" id="farmerName" >
+
+  <label>District</label>
+  <input type="text" id="district" readonly>
+
+  <label>Village</label>
+  <input type="text" id="village" readonly>
+
+  <label>Farmer Phone</label>
+  <input type="text" id="farmerPhone" readonly>
+
+  <label>Vegetable</label>
+  <input type="text" id="veg" readonly>
+
+  <label>Price (₹/kg)</label>
+  <input type="text" id="price" readonly>
+
+  <label>Quantity (kg)</label>
+  <input type="number" id="quantity" placeholder="Enter how many kg you want to buy" min="1" required>
+
+  <label>Total Amount (₹)</label>
+  <input type="text" id="totalAmount" readonly>
+
+  <button type="submit" class="btn" onclick="window.location.href='order_wel.html'">Confirm Order</button>
+</form>
+
+<script>
+// Example farmers data (same as in your sales page)
+const farmers = [
+  {name:"Muthu", veg:"Onion", qty:"40", price:"30", district:"Chennai", village:"Ponnai", contact:"9876453210"},
+  {name:"Venkat", veg:"Carrot", qty:"120", price:"30", district:"Kachipurram", village:"Nallur", contact:"9867543291"},
+  {name:"Krishna", veg:"Tomato", qty:"40", price:"30", district:"Chengalpattu", village:"Thinnalur", contact:"9854673241"}
+];
+
+// Populate farmer dropdown
+const farmerSelect = document.getElementById('farmerSelect');
+farmers.forEach((f, index) => {
+  const option = document.createElement('option');
+  option.value = index;
+  option.textContent = `${f.name} - ${f.veg}`;
+  farmerSelect.appendChild(option);
+});
+
+// Load farmer details from URL or dropdown
+function loadFarmerFromParams(){
+  const params = new URLSearchParams(window.location.search);
+  const farmerNameParam = params.get('farmerName');
+  if(farmerNameParam){
+    const f = farmers.find(f => f.name === farmerNameParam);
+    if(f) populateFarmerDetails(f);
+  }
+}
+
+// Populate farmer details
+function populateFarmerDetails(f){
+  document.getElementById('farmerName').value = f.name;
+  document.getElementById('district').value = f.district;
+  document.getElementById('village').value = f.village;
+  document.getElementById('farmerPhone').value = f.contact;
+  document.getElementById('veg').value = f.veg;
+  document.getElementById('price').value = f.price;
+}
+
+farmerSelect.addEventListener('change', function(){
+  const f = farmers[this.value];
+  if(f) populateFarmerDetails(f);
+});
+
+// If URL has params, load details automatically
+loadFarmerFromParams();
+
+// Auto-calculate total
+document.getElementById('quantity').addEventListener('input', function(){
+  const price = parseFloat(document.getElementById('price').value) || 0;
+  const qty = parseFloat(this.value) || 0;
+  document.getElementById('totalAmount').value = (price * qty).toFixed(2);
+});
+
+// Save order and redirect
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const order = {
+    orderId: 'ORD' + Math.floor(1000 + Math.random() * 9000),
+    customerName: document.getElementById('custName').value,
+    customerPhone: document.getElementById('custPhone').value,
+    vegetable: document.getElementById('veg').value,
+    quantity: document.getElementById('quantity').value,
+    totalPrice: document.getElementById('totalAmount').value,
+    farmerName: document.getElementById('farmerName').value,
+    date: new Date().toISOString().split('T')[0],
+    status: 'Pending'
+  };
+
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+  orders.push(order);
+  localStorage.setItem('orders', JSON.stringify(orders));
+
+  alert(`Order placed successfully!\nOrder ID: ${order.orderId}`);
+  window.location.href = 'order_wel.html';
+});
+</script>
+
+</body>
+</html>

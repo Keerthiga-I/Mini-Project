@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome - Farmer Sales</title>
+<style>
+  body { font-family:'Poppins',sans-serif; background: linear-gradient(135deg,#a5d6a7,#66bb6a); margin:0; padding:20px; color:#fff; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  h1 { font-size:2em; margin:5px 0; max-width:90%; }
+  .quote { font-style:italic; margin:5px 0 15px 0; font-size:1em; max-width:90%; }
+  .orders-container { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; margin-bottom:20px; max-width:1000px; }
+  .order-card { background-color:#ffffffcc; color:#000; width:220px; border-radius:12px; overflow:hidden; padding:15px; box-shadow:0 3px 8px rgba(0,0,0,0.2); text-align:center; font-size:0.9em; }
+  .order-card img { width:100%; height:120px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+  .order-card h3 { margin:5px 0; font-size:1em; color:#2e7d32; }
+  .order-card p { margin:2px 0; }
+  button { background-color:#2e7d32; border:none; padding:10px 20px; color:white; border-radius:6px; font-size:0.95em; cursor:pointer; transition:0.3s; }
+  button:hover { background-color:#43a047; }
+</style>
+</head>
+<body>
+
+<h1 id="welcomeMsg">Welcome!</h1>
+<p class="quote">"Thank you for supporting our farmers! 🌱<br>Freshness from the field to your kitchen."</p>
+
+<div class="orders-container" id="ordersContainer"></div>
+
+<button type="button" onclick="window.location.href='place_order.html'">🛒 Order Again</button>
+
+<script>
+const vegImages = {
+  "Onion":"https://upload.wikimedia.org/wikipedia/commons/0/07/Onion_on_White.JPG",
+  "Carrot":"https://upload.wikimedia.org/wikipedia/commons/3/3e/Carrots.jpg",
+  "Tomato":"https://upload.wikimedia.org/wikipedia/commons/8/88/Bright_red_tomato_and_cross_section02.jpg",
+  "Beans":"https://upload.wikimedia.org/wikipedia/commons/5/5a/French_beans.jpg"
+};
+
+const params = new URLSearchParams(window.location.search);
+const name = params.get('name') || 'Customer';
+document.getElementById('welcomeMsg').innerText = `Welcome, ${name}! Your order was placed successfully 🎉`;
+
+const orders = JSON.parse(localStorage.getItem('orders')) || [];
+const customerOrders = orders.filter(o => o.customerName === name);
+const container = document.getElementById('ordersContainer');
+
+if(customerOrders.length === 0){
+  container.innerHTML = `<p>No orders found.</p>`;
+} else {
+  customerOrders.forEach(o => {
+    const imgSrc = vegImages[o.vegetable] || "https://via.placeholder.com/220x120?text=Vegetable";
+    container.innerHTML += `
+      <div class="order-card">
+        <img src="${imgSrc}" alt="${o.vegetable}">
+        <h3>${o.vegetable}</h3>
+        <p><strong>Farmer:</strong> ${o.farmerName}</p>
+        <p><strong>Qty:</strong> ${o.quantity} kg</p>
+        <p><strong>Price:</strong> ₹${o.totalPrice}</p>
+        <p><strong>Date:</strong> ${o.date}</p>
+        <p><strong>Status:</strong> ${o.status}</p>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

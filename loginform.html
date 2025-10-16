@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - VegMarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif; }
+  body { background:#e0f2f1; color:#333; line-height:1.6; }
+
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px 60px; background:#2e7d32; color:white; position:sticky; top:0; z-index:100; }
+  .logo { font-family:'Pacifico',cursive; font-size:28px; color:orange; }
+  nav { display:flex; gap:30px; }
+  nav a { text-decoration:none; color:white; font-weight:600; transition:color 0.3s; }
+  nav a:hover { color:orange; }
+
+  .form-box { max-width:400px; margin:50px auto; background:white; padding:40px 30px; border-radius:15px; box-shadow:0 6px 20px rgba(0,0,0,0.1); text-align:center; }
+  .form-box h1 { font-family:'Pacifico',cursive; color:#2e7d32; margin-bottom:25px; font-size:32px; }
+  form { display:flex; flex-direction:column; gap:15px; }
+  input { padding:12px 15px; border:2px solid #2e7d32; border-radius:8px; font-size:16px; }
+  input:focus { outline:none; border-color:orange; }
+  button { padding:12px 25px; border:2px solid #2e7d32; background:#2e7d32; color:white; font-size:16px; cursor:pointer; border-radius:8px; transition:all 0.3s ease; margin-top:10px; }
+  button:hover { background:white; color:#2e7d32; }
+  .signup-link { margin-top:10px; font-size:14px; }
+  .signup-link a { color:#2e7d32; text-decoration:none; }
+  .signup-link a:hover { color:orange; }
+
+  footer { text-align:center; padding:20px; background:#2e7d32; color:white; font-size:14px; margin-top:40px; }
+
+  @media(max-width:500px){ .form-box { margin:30px 20px; padding:30px 20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VegMarket</div>
+  <nav>
+    <a href="home.html">HOME</a>
+    <a href="signup.html">SIGNUP</a>
+    <a href="about.html">CONTACT</a>
+  </nav>
+</header>
+
+<div class="form-box">
+  <h1>Login</h1>
+  <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button ="type" onclick="window.location.href='update_price.html'">LOGIN</button>
+  </form>
+  <div class="signup-link">
+    Don't have an account? <a href="signup.html">Signup here</a>
+  </div>
+</div>
+
+<footer>
+  © 2025 Digital Vegetable Price Board | Designed for Farmers & Consumers
+</footer>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault(); // Prevent actual form submission
+
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if(username && password){
+    // Optional: check localStorage for registered users
+    // let users = JSON.parse(localStorage.getItem('users')) || [];
+    // if(users.find(u=>u.username===username && u.password===password)){
+    alert("✅ Login Successful!");
+    window.location.href = "update_price.html"; // Redirect
+    // } else {
+    //   alert("❌ Invalid username or password!");
+    // }
+  } else {
+    alert("⚠️ Please enter username and password!");
+  }
+});
+</script>
+
+</body>
+</html>

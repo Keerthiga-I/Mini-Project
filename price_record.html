@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's Vegetable Prices 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #e0f2f1;
+  --hero-text: #004d00;
+  --hero-subtext: #2e7d32;
+  --nav-bg: #2e7d32;
+  --nav-hover: #388e3c;
+  --nav-hover-text: #a5d6a7;
+  --card-bg: #ffffffcc;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Times New Roman', Times, serif; }
+body { background: var(--bg); color:#111827; line-height:1.6; }
+h1,h2,h3,h4,h5,h6 { font-family:'Times New Roman', Times, serif;; color:var(--hero-text); }
+
+/* Header Section */
+header { background: var(--nav-bg); color:white; padding:12px 20px; text-align:center; }
+header h2 { color:white; font-size:26px; }
+nav button { margin:0 6px; padding:6px 12px; font-weight:600; border:none; border-radius:6px; cursor:pointer; background:#43a047; color:white; transition:0.3s; }
+nav button:hover { background:#66bb6a; }
+
+/* Main Container */
+.container { max-width:1200px; margin:20px auto; padding:0 20px; }
+.hero { text-align:center; padding:30px 10px; }
+.hero h1 { font-size:36px; margin-bottom:10px; text-transform:none; }
+.hero p { font-size:18px; color:var(--hero-subtext); }
+
+/* Grid Board */
+.grid-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.item { background:linear-gradient(180deg,#ffffff,#f0fff4); padding:16px; border-radius:var(--radius); border:1px solid rgba(0,0,0,0.05); box-shadow:var(--shadow); }
+.item h4 { margin:0 0 6px 0; font-size:16px; }
+.price { font-weight:700; font-size:18px; color:var(--hero-text); }
+.small { font-size:12px; color:#555; }
+.delta.up { color:#ef4444; }
+.delta.down { color:#16a34a; }
+
+/* Footer */
+footer { background:var(--nav-bg); color:white; text-align:center; padding:12px; margin-top:20px; border-radius:var(--radius); font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🌿 Today's Vegetable Prices 🌿</h2>
+  <nav>
+    <button onclick="window.location.href='home.html'">Home</button>
+    <button onclick="window.location.href='loginform.html'">Update Prices</button>
+  </nav>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1> 🏘️ Digital Village Vegetable Price Board 🎰</h1>
+    <p>All updated prices from the farmers. View only.</p>
+  </section>
+
+  <div class="grid-board" id="board"></div>
+</div>
+
+<footer>
+  © 2025 Digital Vegetable Price Board | All Rights Reserved
+</footer>
+
+<script>
+const VEGETABLE_ICONS = {
+  'Tomato': '🍅','Onion': '🧅','Potato': '🥔','Carrot': '🥕',
+  'Brinjal': '🍆','Beans': '🫘','Cabbage':'🥬','Cauliflower':'🌼',
+  'Green Chilli':'🌶️','Ladies Finger':'🥒','Coriander':'🌿','Spinach':'🥗'
+};
+
+const board = document.getElementById('board');
+
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function deltaText(p){const d=p.price-p.prev; return d>0?`+${d}`:d<0?`${d}`:'0';}
+
+function renderBoard(){
+  const products = JSON.parse(localStorage.getItem('vp_products')) || [];
+  board.innerHTML = '';
+  const now = new Date();
+  if(products.length === 0){
+    board.innerHTML = '<p>No products available. Update prices first.</p>';
+    return;
+  }
+  products.forEach(p=>{
+    const icon = VEGETABLE_ICONS[p.name] || '🥦';
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<h4>${icon} ${escapeHtml(p.name)}</h4>
+      <div class="price">₹ ${p.price.toFixed(2)}</div>
+      <div class="small">Unit: ${escapeHtml(p.unit)} | Δ ${deltaText(p)}</div>
+      <div class="small">Updated: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}</div>`;
+    board.appendChild(div);
+  });
+}
+
+// Initial render
+renderBoard();
+</script>
+
+</body>
+</html>

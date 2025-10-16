@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Vegetable Sale</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif; }
+  body { background:#e0f2f1; color:#333; }
+
+  /* Top bar / Back button */
+  .top-bar {
+    background-color: #2e7d32;
+    padding: 12px 0;
+    text-align: center;
+  }
+  .top-bar a {
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .top-bar a:hover { color: #a5d6a7; }
+
+  /* Header */
+  header { 
+    background:#4CAF50; 
+    color:white; 
+    text-align:center; 
+    padding:20px; 
+    font-size:24px; 
+    font-family:'Pacifico',cursive; 
+  }
+
+  /* Form container */
+  .container {
+    max-width:600px;
+    background:#fff;
+    margin:30px auto;
+    padding:20px 30px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  label { display:block; font-weight:bold; margin-top:10px; }
+  input { width:100%; padding:8px; margin-top:5px; border-radius:6px; border:1px solid #ccc; }
+
+  button {
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background-color:#43a047;
+    color:white;
+    font-size:16px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  button:hover { background-color:#66bb6a; }
+
+  /* Responsive */
+  @media(max-width:600px){
+    .container { padding:15px 20px; }
+    header { font-size:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Back to Sale -->
+<div class="top-bar">
+  <a href="farmer_sells.html">⟵ Back to Sale</a>
+</div>
+
+<header>🌿 Add Vegetable for Sale</header>
+
+<div class="container">
+  <label>Farmer Name:</label>
+  <input type="text" id="farmerName" placeholder="e.g. Krishna">
+
+  <label>Vegetable Name:</label>
+  <input type="text" id="vegName" placeholder="e.g. Carrot 🥕">
+
+  <label>Quantity (kg):</label>
+  <input type="number" id="quantity" placeholder="e.g. 30">
+
+  <label>Price (₹/kg):</label>
+  <input type="number" id="price" placeholder="e.g. 25">
+
+  <label>District:</label>
+  <input type="text" id="district" placeholder="e.g. Vellore">
+
+  <label>Village:</label>
+  <input type="text" id="village" placeholder="e.g. Ponnai">
+
+  <label>Contact Number:</label>
+  <input type="tel" id="contact" placeholder="e.g. 9123456780">
+
+  <label>Vegetable Image URL:</label>
+  <input type="text" id="imgURL" placeholder="e.g. Potato.jpg">
+
+  <button onclick="addSale()">💾 Add Sale</button>
+</div>
+
+<script>
+function addSale(){
+  const name = document.getElementById('farmerName').value.trim();
+  const veg = document.getElementById('vegName').value.trim();
+  const qty = document.getElementById('quantity').value.trim();
+  const price = document.getElementById('price').value.trim();
+  const district = document.getElementById('district').value.trim();
+  const village = document.getElementById('village').value.trim();
+  const contact = document.getElementById('contact').value.trim();
+  const imgURL = document.getElementById('imgURL').value.trim();
+
+  if(!name || !veg || !qty || !price || !district || !village || !contact || !imgURL){
+    alert("⚠️ Please fill all fields!");
+    return;
+  }
+
+  let sales = JSON.parse(localStorage.getItem('farmerSales')) || [];
+  sales.push({name, veg, qty, price, district, village, contact, imgURL});
+  localStorage.setItem('farmerSales', JSON.stringify(sales));
+  alert("✅ Sale added successfully!");
+
+  // Clear form
+  document.querySelectorAll('.container input').forEach(input=>input.value='');
+}
+</script>
+
+</body>
+</html>

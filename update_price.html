@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Village Vegetable Price Board 🌿</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#e0f2f1;
+      --hero-text:#004d00;
+      --hero-subtext:#2e7d32;
+      --nav-bg:#2e7d32;
+      --nav-hover:#388e3c;
+      --nav-hover-text:#a5d6a7;
+      --section-heading:#1b5e20;
+      --card-bg:#ffffffcc;
+      --footer-bg:#2e7d32;
+      --footer-text:#ffffff;
+      --btn-green:#43a047;
+      --btn-green-hover:#66bb6a;
+      --btn-orange:#e65100;
+      --btn-orange-hover:#ff7043;
+      --danger:#ef4444;
+      --success:#16a34a;
+      --radius:12px;
+      --shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+    .card footer.small { color:white; }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Roboto',sans-serif;}
+    body{background:var(--bg);color:#111827;line-height:1.6;}
+    h1,h2,h3,h4,h5,h6{
+      font-family:'Times New Roman', Times, serif;
+      color:var(--section-heading);
+    }
+    a{text-decoration:none;color:inherit;}
+    
+    header{background:var(--nav-bg);color:white;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+    .logo{font-family:'Pacifico',cursive;font-size:28px;}
+    nav a{margin:0 10px;color:white;font-weight:600;transition:0.3s;}
+    nav a:hover{color:var(--nav-hover-text);}
+    
+    .container{max-width:1400px;margin:20px auto;padding:0 20px;}
+    .hero{text-align:center;padding:40px 20px;}
+    .hero h1{color:var(--hero-text);font-size:42px;margin-bottom:12px;}
+    .hero p{color:var(--hero-subtext);font-size:20px;}
+    
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-top:20px;}
+    @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+    
+    .card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;}
+    
+    .board-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+    .board-title{font-weight:700;font-size:20px;color:var(--section-heading);}
+    .search{padding:8px 10px;border-radius:10px;border:1px solid #ccc;background:#fff;width:250px;}
+    .btn{padding:8px 12px;border:none;border-radius:10px;cursor:pointer;transition:0.3s;font-size:14px;}
+    .btn.green{background:var(--btn-green);color:white;}
+    .btn.green:hover{background:var(--btn-green-hover);}
+    .btn.orange{background:var(--btn-orange);color:white;}
+    .btn.orange:hover{background:var(--btn-orange-hover);}
+    .btn.ghost{background:transparent;color:var(--hero-subtext);border:1px solid rgba(0,0,0,0.1);}
+    .btn-sm{padding:6px 10px;font-size:13px;border-radius:8px;}
+    
+    .grid-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+    .item{background:linear-gradient(180deg,#ffffff,#f0fff4);padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.05);}
+    .item h4{margin:0;font-size:16px;color:var(--hero-text);}
+    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+    .price{font-weight:700;font-size:18px;color:#004d00;}
+    .delta.up{color:var(--danger);}
+    .delta.down{color:var(--success);}
+    .small{font-size:12px;color:#555;}
+    
+    input, select{padding:10px;border-radius:8px;border:1px solid #ccc;width:100%;margin-bottom:10px;}
+    label{font-size:13px;color:#333;font-weight:600;}
+    .field-inline{display:flex;gap:8px;align-items:center;}
+    .field-inline input{flex:1;}
+    
+    table{width:100%;border-collapse:collapse;margin-top:12px;}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid #ddd;font-size:13px;}
+    th{color:#333;font-weight:700;}
+    footer{background:var(--footer-bg);color:var(--footer-text);text-align:center;padding:12px;margin-top:20px;border-radius:var(--radius);}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Digital Price</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="price_record.html">Price</a>
+  </nav>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <h1>🌿 Digital Vegetable Price Board 🌿</h1>
+    <p>Live prices, farmer sales records, and offline-ready market data.</p>
+  </section>
+
+  <div class="grid">
+    <!-- Price Board -->
+    <section class="card">
+      <div class="board-header">
+        <div class="board-title">🥦 Today's Prices 🥦</div>
+        <div class="controls">
+          <input type="text" id="search" class="search" placeholder="Search Today's Prices...">
+          <button id="refresh" class="btn green">Refresh</button>
+          <button id="add-sample" class="btn green">Add Sample</button>
+        </div>
+      </div>
+      <div id="board" class="grid-board"></div>
+      <footer class="small">Click price to update. Saved to your browser.</footer>
+    </section>
+
+    <!-- Add / Update Price and Farmer Sales -->
+    <aside>
+      <div class="card">
+        <div style="font-weight:700;margin-bottom:10px;">Add / Update Price</div>
+        <div class="form-row">
+          <label>Product</label>
+          <input id="product-name" placeholder="e.g. Tomato">
+          <label>Price (₹ / kg)</label>
+          <input id="product-price" type="number" placeholder="e.g. 30">
+          <div class="field-inline">
+            <input id="product-unit" placeholder="Unit (kg)" value="kg">
+            <button id="save-price" class="btn green">Update</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div style="font-weight:700;margin-bottom:10px;">Farmer Sales</div>
+        <div class="form-row">
+          <label>Farmer Name</label>
+          <input id="farmer-name" placeholder="e.g. Raju">
+          <label>Product</label>
+          <select id="sale-product"></select>
+          <label>Quantity (kg)</label>
+          <input id="sale-qty" type="number" placeholder="e.g. 20">
+          <div class="field-inline">
+            <button id="add-sale" class="btn green">Record Sale</button>
+            <button id="clear-sales" class="btn ghost">Clear All</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;max-height:220px;overflow:auto;">
+          <table id="sales-table">
+            <thead><tr><th>Farmer</th><th>Product</th><th>Qty</th><th>Amount (₹)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  Digital Vegetable Price Board &copy; 2025 | Soft Teal & Green Theme 🌿
+</footer>
+
+<script>
+const DEFAULT_PRODUCTS = [
+  {name:'Tomato', price:30, unit:'kg', prev:28},
+  {name:'Onion', price:35, unit:'kg', prev:33},
+  {name:'Potato', price:22, unit:'kg', prev:20},
+  {name:'Carrot', price:40, unit:'kg', prev:38},
+  {name:'Cabbage', price:25, unit:'kg', prev:24},
+  {name:'Cauliflower', price:50, unit:'piece', prev:48},
+  {name:'Brinjal', price:45, unit:'kg', prev:42},
+  {name:'Beans', price:60, unit:'kg', prev:58},
+  {name:'Green Chilli', price:80, unit:'kg', prev:75},
+  {name:'Ladies Finger', price:45, unit:'kg', prev:43},
+  {name:'Coriander', price:15, unit:'bunch', prev:12},
+  {name:'Spinach', price:20, unit:'bunch', prev:18}
+];
+
+const VEGETABLE_ICONS = {
+  'Tomato': '🍅','Onion': '🧅','Potato': '🥔','Carrot': '🥕',
+  'Brinjal': '🍆','Beans': '🫘','Cabbage':'🥬','Cauliflower':'🌼',
+  'Green Chilli':'🌶️','Ladies Finger':'🥒','Coriander':'🌿','Spinach':'🥗'
+};
+
+const qs = s => document.querySelector(s);
+const qsa = s => Array.from(document.querySelectorAll(s));
+
+const load = (k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}};
+const save = (k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let products = load('vp_products',DEFAULT_PRODUCTS);
+let sales = load('vp_sales',[]);
+
+const board = qs('#board');
+const salesTbody = qs('#sales-table tbody');
+const saleProductSelect = qs('#sale-product');
+
+function deltaClass(p){return p.price>p.prev?'up':p.price<p.prev?'down':''}
+function deltaText(p){const d=p.price-p.prev;return d>0?`+${d}`:d<0?`${d}`:'0';}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderBoard(filter=''){
+  board.innerHTML='';
+  const now = new Date();
+  const list = products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+  list.forEach((p,i)=>{
+    const icon = VEGETABLE_ICONS[p.name] || '🍅';
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<h4>${icon} ${escapeHtml(p.name)}</h4>
+      <div class="price-row">
+        <div>
+          <div class="price">₹ ${p.price.toFixed(2)}</div>
+          <div class="small">Unit: ${escapeHtml(p.unit)} | Δ ${deltaText(p)}</div>
+          <div class="small">Updated: ${now.toLocaleDateString()} ${now.toLocaleTimeString()}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price-actions">
+            <button class="btn green btn-sm" data-edit="${i}">Update</button>
+            <button class="btn orange btn-sm" data-delete="${i}">Delete</button>
+          </div>
+        </div>
+      </div>`;
+    board.appendChild(el);
+  });
+  qsa('[data-edit]').forEach(btn=>btn.onclick=e=>{
+    const i=+e.target.dataset.edit;
+    const p=products[i];
+    qs('#product-name').value=p.name;
+    qs('#product-price').value=p.price;
+    qs('#product-unit').value=p.unit||'kg';
+    qs('#save-price').dataset.edit=i;
+  });
+  qsa('[data-delete]').forEach(btn=>btn.onclick=e=>{
+    products.splice(+e.target.dataset.delete,1);
+    refreshAll();
+  });
+  populateSaleProducts();
+}
+
+function populateSaleProducts(){
+  saleProductSelect.innerHTML='';
+  products.forEach((p,i)=>{
+    const icon = VEGETABLE_ICONS[p.name] || '🥦';
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent=`${icon} ${p.name} — ₹${p.price.toFixed(2)}/${p.unit||'kg'}`;
+    saleProductSelect.appendChild(o);
+  });
+}
+
+function renderSales(){
+  salesTbody.innerHTML='';
+  let total=0;
+  sales.forEach(s=>{
+    total+=s.amount;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${escapeHtml(s.farmer)}</td><td>${escapeHtml(s.product)}</td><td>${s.qty}</td><td>₹ ${s.amount.toFixed(2)}</td>`;
+    salesTbody.appendChild(tr);
+  });
+  if(sales.length){
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td colspan="3"><b>Total Earnings</b></td><td><b>₹ ${total.toFixed(2)}</b></td>`;
+    salesTbody.appendChild(tr);
+  }
+}
+
+function refreshAll(){save('vp_products',products);save('vp_sales',sales);renderBoard(qs('#search').value);renderSales();}
+
+qs('#search').oninput=e=>renderBoard(e.target.value);
+qs('#add-sample').onclick=()=>{
+  products.push({name:'Brinjal',price:45,unit:'kg',prev:42},{name:'Beans',price:60,unit:'kg',prev:58});
+  refreshAll();
+}
+qs('#refresh').onclick=refreshAll;
+
+qs('#save-price').onclick=()=>{
+  const name=qs('#product-name').value.trim(),
+        price=Number(qs('#product-price').value),
+        unit=qs('#product-unit').value.trim()||'kg';
+  if(!name||isNaN(price)||price<=0){alert('Enter valid name and price');return;}
+  const editIndex=qs('#save-price').dataset.edit;
+  if(editIndex !== undefined && editIndex !== ""){
+    const p=products[editIndex];
+    p.prev=p.price||price;
+    p.price=price;
+    p.unit=unit;
+    p.name=name;
+    delete qs('#save-price').dataset.edit;
+  } else products.push({name,price,unit,prev:price});
+  qs('#product-name').value='';qs('#product-price').value='';
+  refreshAll();
+}
+
+qs('#add-sale').onclick=()=>{
+  const farmer=qs('#farmer-name').value.trim(),
+        prodIdx=+saleProductSelect.value,
+        qty=Number(qs('#sale-qty').value);
+  if(!farmer||isNaN(prodIdx)||isNaN(qty)||qty<=0){alert('Fill farmer, product and qty');return;}
+  const p=products[prodIdx];const amount=qty*p.price;
+  sales.unshift({farmer,product:p.name,qty,amount});
+  qs('#farmer-name').value='';qs('#sale-qty').value='';
+  refreshAll();
+}
+
+qs('#clear-sales').onclick=()=>{if(confirm('Clear all sales?')){sales=[];refreshAll();}}
+
+refreshAll();
+</script>
+
+</body>
+</html>

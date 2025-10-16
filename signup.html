@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup - VegMarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; }
+  body { background-color: #e0f2f1; color: #333; line-height: 1.6; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: #2e7d32;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 28px; font-family: 'Pacifico', cursive; color: orange; }
+  nav { display: flex; gap: 30px; }
+  nav a { text-decoration: none; color: white; font-weight: 600; transition: color 0.3s; }
+  nav a:hover { color: orange; }
+
+  .signup-section {
+    max-width: 500px;
+    background: white;
+    margin: 50px auto;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .signup-section h1 {
+    font-family: 'Pacifico', cursive;
+    color: #2e7d32;
+    margin-bottom: 25px;
+    font-size: 32px;
+  }
+  .signup-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .signup-section input {
+    padding: 12px 15px;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .signup-section input:focus {
+    outline: none;
+    border-color: orange;
+  }
+  .signup-section button {
+    padding: 12px 25px;
+    border: 2px solid #2e7d32;
+    background: #2e7d32;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+  .signup-section button:hover {
+    background: white;
+    color: #2e7d32;
+  }
+  .login-link { margin-top: 15px; }
+  .login-link a { color: #2e7d32; font-weight: 600; text-decoration: none; }
+  .login-link a:hover { color: orange; }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #2e7d32;
+    color: white;
+    font-size: 14px;
+    margin-top: 40px;
+  }
+
+  @media(max-width: 600px){
+    header { flex-direction: column; gap: 15px; }
+    nav { flex-wrap: wrap; justify-content: center; }
+    .signup-section { margin: 30px 20px; padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VegMarket</div>
+  <nav>
+    <a href="home.html">HOME</a>
+    <a href="signup.html">SIGNUP</a>
+    <a href="about.html">CONTACT</a>
+  </nav>
+</header>
+
+<section class="signup-section">
+  <h1>Create Account</h1>
+  <form id="signupForm" method="POST" action="signup_process.php">
+    <input type="text" name="fullname" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+    <button type="submit">SIGN UP</button>
+  </form>
+
+  <div class="login-link">
+    Already have an account? <a href="loginform.html">Login here</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Digital Vegetable Price Board | Designed for Farmers & Consumers
+</footer>
+
+<script>
+const form = document.getElementById('signup.html');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault(); // prevent default submission
+
+  // Here you can handle AJAX call or validation
+  // For demo, we assume registration is successful
+  alert("✅ Successfully Registered!");
+
+  // Redirect to login page
+  window.location.href = "loginform.html";
+});
+</script>
+
+</body>
+</html>
